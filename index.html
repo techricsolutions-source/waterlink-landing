@@ -148,21 +148,27 @@ nav{display:flex;gap:1.2rem;font-weight:600}nav a{text-decoration:none}
 .menu nav{position:absolute;right:0;top:100%;z-index:9;display:grid;gap:0;min-width:12rem;background:var(--deep);border:1px solid #27507a;border-radius:.6rem;padding:.4rem 0}
 .menu nav a{padding:.7rem 1.1rem}
 .pts[hidden]{display:none}
+.svc{border-left:3px solid var(--teal);padding-left:1rem;margin-bottom:1.6rem;max-width:38rem}
+.svc h3{margin:0 0 .4rem}.svc[hidden]{display:none}
+#services .result{margin:0 0 2rem}
+.trust{font-weight:700;text-align:center}.view-off{display:none!important}
+.q{border-bottom:1px solid #27507a;padding:.8rem 0}.q summary{cursor:pointer;font-weight:700}
+.menu nav{max-height:70vh;overflow:auto}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
 <a class="brand" href="/" aria-label="WaterLink Technologies Ltd home"><img src="/logo.png" width="720" height="291" alt="WaterLink Technologies: smart metering, leak detection, billing"></a>
-<details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary><nav><a href="#">Home</a><a href="#who">Services</a><a href="https://portal.waterlinktechnologies.co.ke">Customer</a><a href="https://portal.waterlinktechnologies.co.ke">Partner</a><a href="#pilot">Contact us</a></nav></details>
+<details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary><nav><a href="#home">Home</a><a href="#services">Services</a><a href="#connectivity">Connectivity</a><a href="#hardware">Products</a><a href="#finder">Find a meter</a><a href="#who">Who we serve</a><a href="#how">How it works</a><a href="#data">Your data</a><a href="#faq">FAQ</a><a href="https://portal.waterlinktechnologies.co.ke">Customer and partner sign in</a><a href="#pilot">Contact us</a></nav></details>
 </header>
 
 <main>
 <div class="hero">
 <div>
 <h1>Know where every litre goes.</h1>
-<p class="lead">Smart ultrasonic water meters and one live dashboard. Spot leaks early and bill what was used.</p>
-<div class="actions"><a class="btn main" href="#finder">Find your meter</a><a class="btn line" href="#pilot">Request a pilot</a></div>
+<p class="lead">Smart meters, with or without a built-in valve. Accurate readings, leak alerts and M-Pesa billing on one platform.</p>
+<div class="actions"><a class="btn main" href="#pilot">Book a demo</a><a class="btn line" href="#connectivity">Compare connectivity</a></div>
 </div>
 <div class="meter" role="img" aria-label="Illustration of a water meter register">
 <div class="reg" aria-hidden="true">
@@ -244,6 +250,34 @@ nav{display:flex;gap:1.2rem;font-weight:600}nav a{text-decoration:none}
 </div>
 </div>
 
+<p class="trust" data-home>M-Pesa payments &middot; NB-IoT ultrasonic meters &middot; Made in Kenya</p>
+<section id="problem" data-home>
+<h2>Water is expensive to lose</h2>
+<ul class="pts"><li><strong>Hidden leaks</strong><span>By the time the bill spikes, the water is gone.</span></li><li><strong>Manual billing</strong><span>Field visits and spreadsheets eat your week.</span></li><li><strong>Paperwork</strong><span>Water-use records are slow to pull together.</span></li></ul>
+</section>
+<section id="what" data-home>
+<h2>One platform for your water</h2>
+<p>Smart meters, a live dashboard and M-Pesa payments, from the meter in the ground to the bill.</p><div class="actions"><a class="btn main" href="#pilot">Book a demo</a><a class="btn line" href="#connectivity">Compare connectivity</a></div>
+</section>
+<section id="services">
+<h2>What we do</h2>
+<fieldset class="chips"><legend>Choose a service</legend><label><input type="radio" name="svc" value="Supply" checked><span>Supply</span></label><label><input type="radio" name="svc" value="Install"><span>Install</span></label><label><input type="radio" name="svc" value="Monitor"><span>Monitor</span></label><label><input type="radio" name="svc" value="Bill"><span>Bill</span></label><label><input type="radio" name="svc" value="Comply"><span>Comply</span></label></fieldset>
+<div class="svc" data-svc="Supply"><h3>The right meter for your site</h3><p>Ultrasonic meters matched to your pipe size and connection, with or without a remote shut-off valve.</p><p><strong>You get:</strong> A written quotation and meter specification.</p></div>
+<div class="svc" data-svc="Install"><h3>Fitted and commissioned</h3><p>We survey the site, fit the meter and confirm it reports before handover.</p><p><strong>You get:</strong> A handover record for each meter.</p></div>
+<div class="svc" data-svc="Monitor"><h3>See problems early</h3><p>A live dashboard shows usage, battery and meter alarms.</p><p><strong>You get:</strong> Leak, tamper and low-battery alerts on each report.</p></div>
+<div class="svc" data-svc="Bill"><h3>Charge for what was used</h3><p>Bills come from meter readings, and M-Pesa payments are tracked against them.</p><p><strong>You get:</strong> Clear bills your customers can check online.</p></div>
+<div class="svc" data-svc="Comply"><h3>Prepare for the rules</h3><p>We help you understand the smart metering requirements that apply to your water permit.</p><p><strong>You get:</strong> Guidance and meter records. Inspection, verification and sealing stay with WRA.</p></div>
+<div class="result" id="consult">
+<h3>Book a consultation</h3>
+<fieldset class="chips"><legend>What do you need help with?</legend><label><input type="checkbox" name="need" value="Supply"><span>Supply</span></label><label><input type="checkbox" name="need" value="Install"><span>Install</span></label><label><input type="checkbox" name="need" value="Monitor"><span>Monitor</span></label><label><input type="checkbox" name="need" value="Bill"><span>Bill</span></label><label><input type="checkbox" name="need" value="Comply"><span>Comply</span></label><label><input type="checkbox" name="need" value="Partnership"><span>Partnership</span></label></fieldset>
+<div class="actions"><a class="btn main" id="book" href="mailto:info@waterlinktechnologies.co.ke?subject=Consultation%20request">Email my request</a><a class="btn line" href="tel:+254723695929">Call sales</a></div>
+</div>
+<h3>Partner with us</h3>
+<p>Dealers and resellers, installers, service companies and referral partners can apply. We check each business before opening access.</p>
+<p><a class="btn line" href="https://portal.waterlinktechnologies.co.ke">Apply on the portal</a></p>
+<p>On the portal, open the menu, choose Partner, then Apply.</p>
+</section>
+
 <section id="who">
 <h2>Built around your water</h2>
 <fieldset class="chips"><legend>I manage</legend><label><input type="radio" name="who" value="estate" checked><span>An estate</span></label><label><input type="radio" name="who" value="utility"><span>A water utility</span></label><label><input type="radio" name="who" value="borehole"><span>A borehole</span></label></fieldset>
@@ -261,13 +295,25 @@ nav{display:flex;gap:1.2rem;font-weight:600}nav a{text-decoration:none}
 <div class="actions"><a class="btn main" id="wa" href="https://wa.me/254106073599" target="_blank" rel="noopener">Ask on WhatsApp</a><a class="btn line" id="mail" href="mailto:info@waterlinktechnologies.co.ke">Send by email</a></div></div>
 </section>
 
-<section>
-<h2>Three steps</h2>
-<ol>
-<li><strong>Measure</strong><span>The meter reads flow with no moving parts.</span></li>
-<li><strong>Check</strong><span>WaterLink stores each reading and raises alerts.</span></li>
-<li><strong>Act</strong><span>See usage, bill, and shut off supply where a valve is fitted.</span></li>
-</ol>
+<section id="connectivity">
+<h2>The right network for every site</h2>
+<ul class="pts"><li><strong>NB-IoT</strong><span>For meters spread across a town. Uses the mobile network, with no gateways. Available now.</span></li><li><strong>LoRaWAN</strong><span>For a campus or estate that wants its own network through gateways. Set up per project.</span></li><li><strong>LoRa point-to-point</strong><span>A private link for one small site. Set up per project.</span></li><li><strong>RS485 with gateway</strong><span>Keep your existing Modbus meters and bridge them to the dashboard. Set up per project.</span></li></ul><p>Not sure? We recommend one after a site assessment.</p>
+</section>
+<section id="hardware">
+<h2>With or without a valve</h2>
+<ul class="pts"><li><strong>With valve</strong><span>Remote shut-off. Built in on DN15 to DN25 NB-IoT meters, larger sizes on request.</span></li><li><strong>Meter only</strong><span>Measurement and monitoring at lower cost.</span></li><li><strong>Dashboard and billing</strong><span>Usage, alerts and M-Pesa payments in one place.</span></li></ul><p><a class="btn line" href="#finder">Find your meter</a></p>
+</section>
+<section id="how">
+<h2>Live in four steps</h2>
+<ol><li><strong>Assess</strong><span>We review your sites.</span></li><li><strong>Configure</strong><span>Choose network, size and valve.</span></li><li><strong>Install</strong><span>Meters are fitted and confirmed reporting.</span></li><li><strong>Manage</strong><span>Monitor and bill from one dashboard.</span></li></ol>
+</section>
+<section id="data">
+<h2>Your data</h2>
+<p>Meter readings and billing records are stored on servers in Kenya. Email and phone notifications pass through outside providers.</p><p>Each customer sees only their own data, and we handle it with the Data Protection Act, 2019 in mind.</p>
+</section>
+<section id="faq">
+<h2>Questions</h2>
+<details class="q"><summary>Do I need Wi-Fi on site?</summary><p>No. NB-IoT meters use the mobile network.</p></details><details class="q"><summary>Must I take the valve version?</summary><p>No. Choose per site.</p></details><details class="q"><summary>Can you connect meters I already have?</summary><p>Often, if they support RS485 Modbus. We check the model first.</p></details><details class="q"><summary>How often do meters report?</summary><p>Every 12 hours as standard, to protect the battery.</p></details><details class="q"><summary>Do you handle WRA and KRA eTIMS?</summary><p>We keep the meter records. Direct WRA and eTIMS submission is not live yet.</p></details><details class="q"><summary>Where do you work?</summary><p>Across Kenya.</p></details>
 </section>
 </main>
 </div>
@@ -315,6 +361,35 @@ draw();
 </script>
 <script>
 document.querySelector(".menu nav").addEventListener("click",function(){document.querySelector(".menu").open=false});
+</script>
+<script>
+(function(){
+function draw(){
+  var pick=document.querySelector('input[name="svc"]:checked').value;
+  document.querySelectorAll(".svc").forEach(function(e){e.hidden=e.dataset.svc!==pick});
+  var needs=[].map.call(document.querySelectorAll('input[name="need"]:checked'),function(e){return e.value});
+  var body="Hello WaterLink, I would like a consultation"+(needs.length?" on: "+needs.join(", "):"")+".\nName:\nPhone:\nLocation:";
+  document.getElementById("book").href="mailto:info@waterlinktechnologies.co.ke?subject=Consultation%20request&body="+encodeURIComponent(body);
+}
+document.getElementById("services").addEventListener("change",draw);
+draw();
+})();
+</script>
+<script>
+(function(){
+function show(){
+  var h=location.hash.slice(1), page=h&&h!=="home"&&h!=="pilot"&&h!=="consult"&&document.getElementById(h);
+  document.querySelectorAll("main > *").forEach(function(e){
+    if(e.id==="pilot")return;
+    var isHome=e.classList.contains("hero")||e.hasAttribute("data-home");
+    e.classList.toggle("view-off",page?e!==page:!isHome);
+  });
+  if(h==="pilot")document.getElementById("pilot").scrollIntoView();
+  else if(h!=="consult")window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",show);
+show();
+})();
 </script>
 </body>
 </html>
