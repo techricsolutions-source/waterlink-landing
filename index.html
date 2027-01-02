@@ -130,23 +130,32 @@ ol span{color:var(--muted)}
 footer{padding:2rem 0;color:var(--muted);font-size:.9rem}
 @media(min-width:48rem){.hero{grid-template-columns:1.2fr 1fr}.meter{justify-self:end}dl{grid-template-columns:1fr 1fr;gap:2.2rem 3rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dg i{animation:none}}
+nav{display:flex;gap:1.2rem;font-weight:600}nav a{text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;border:0;padding:0;margin:0 0 1.4rem}
+.chips legend{font-weight:700;margin-bottom:.6rem;padding:0}
+.chips label{position:relative}.chips input{position:absolute;opacity:0}
+.chips span{display:block;padding:.55rem 1rem;border:2px solid #27507a;border-radius:2rem;cursor:pointer}
+.chips input:checked+span{background:var(--teal);border-color:var(--teal);color:var(--ink);font-weight:700}
+.chips input:focus-visible+span{outline:3px solid var(--mist);outline-offset:2px}
+.pts{list-style:none;counter-reset:none;margin:0}.pts li{padding:0 0 0 1rem;border-left:3px solid var(--teal)}.pts li::before{content:none}
+.result{background:var(--deep);border:3px solid var(--brass);border-radius:1rem;padding:1.2rem}
+.result p{margin:0 0 1rem;font-size:1.15rem}
+@media(min-width:48rem){.pts{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
 <a class="brand" href="/" aria-label="WaterLink Technologies Ltd home"><img src="/logo.png" width="720" height="291" alt="WaterLink Technologies: smart metering, leak detection, billing"></a>
+<nav><a href="#finder">Meters</a><a href="https://portal.waterlinktechnologies.co.ke">Sign in</a></nav>
 </header>
 
 <main>
 <div class="hero">
 <div>
 <h1>Know where every litre goes.</h1>
-<p class="lead">WaterLink Technologies Ltd connects ultrasonic water meters to one live dashboard over NB-IoT, LoRaWAN, RS485 (Modbus) or Cat 6 Ethernet. Utilities, estates and borehole owners can find leaks and bursts early and bill accurately, with or without remote valve control.</p>
-<div class="actions">
-<a class="btn main" href="mailto:info@waterlinktechnologies.co.ke?subject=WaterLink%20pilot%20enquiry">Request a pilot</a>
-<a class="btn line" href="#how">See how it works</a>
-</div>
+<p class="lead">Smart ultrasonic water meters and one live dashboard. Spot leaks early and bill what was used.</p>
+<div class="actions"><a class="btn main" href="#finder">Find your meter</a><a class="btn line" href="#pilot">Request a pilot</a></div>
 </div>
 <div class="meter" role="img" aria-label="Illustration of a water meter register">
 <div class="reg" aria-hidden="true">
@@ -228,40 +237,35 @@ footer{padding:2rem 0;color:var(--muted);font-size:.9rem}
 </div>
 </div>
 
-<section>
-<h2>What you get</h2>
-<dl>
-<div><dt>Live readings</dt><dd>Flow rate and total volume for every meter, in one dashboard you can open on a phone.</dd></div>
-<div><dt>Burst and leak alerts</dt><dd>Meter alarms for bursts, leaks and tampering raise an alert on each report, every 12 hours, so a leak does not run for weeks.</dd></div>
-<div><dt>Remote valve control</dt><dd>On meters fitted with a valve, close or open it from the dashboard. The command reaches the meter at its next report, and the dashboard shows what the meter confirms. Choose meters with or without a valve: built-in valves on DN15 to DN25 NB-IoT meters, larger sizes on request.</dd></div>
-<div><dt>Billing and compliance</dt><dd>Built for Kenyan rules: M-Pesa payment tracking, KRA eTIMS invoices and Water Resources Authority reporting.</dd></div>
-</dl>
-</section>
-<section>
-<h2>What your meters tell you</h2>
-<dl>
-<div><dt>Flow trend</dt><dd>See daily use over 7, 30 or 90 days for every meter, so a sudden rise stands out the same day.</dd></div>
-<div><dt>Meter health</dt><dd>Battery level and alarms for every meter, valve state where a valve is fitted, and a low-battery warning before a meter goes quiet.</dd></div>
-</dl>
+<section id="who">
+<h2>Built around your water</h2>
+<fieldset class="chips"><legend>I manage</legend><label><input type="radio" name="who" value="estate" checked><span>An estate</span></label><label><input type="radio" name="who" value="utility"><span>A water utility</span></label><label><input type="radio" name="who" value="borehole"><span>A borehole</span></label></fieldset>
+<ol class="pts" data-for="estate"><li><strong>Fair bills</strong><span>Each home pays for what it used.</span></li><li><strong>Leaks flagged</strong><span>Meter alarms reach you on the next report.</span></li><li><strong>M-Pesa</strong><span>Track resident payments in one place.</span></li></ol>
+<ol class="pts" data-for="utility" hidden><li><strong>Fewer losses</strong><span>Find bursts and unusual flow sooner.</span></li><li><strong>No meter rounds</strong><span>Readings arrive on their own.</span></li><li><strong>Zone view</strong><span>See usage and alerts by area.</span></li></ol>
+<ol class="pts" data-for="borehole" hidden><li><strong>Every litre counted</strong><span>Know what you pumped and sold.</span></li><li><strong>Daily trend</strong><span>Check 7, 30 or 90 days at a glance.</span></li><li><strong>Battery warnings</strong><span>Act before a meter goes quiet.</span></li></ol>
 </section>
 
-<section id="how">
-<h2>How it works</h2>
+<section id="finder">
+<h2>Find your meter</h2>
+<fieldset class="chips"><legend>Pipe size</legend><label><input type="radio" name="dn" value="15" checked><span>DN15</span></label><label><input type="radio" name="dn" value="20"><span>DN20</span></label><label><input type="radio" name="dn" value="25"><span>DN25</span></label><label><input type="radio" name="dn" value="32"><span>DN32</span></label><label><input type="radio" name="dn" value="40"><span>DN40</span></label><label><input type="radio" name="dn" value="50+"><span>DN50 and above</span></label></fieldset>
+<fieldset class="chips"><legend>Connection</legend><label><input type="radio" name="link" value="NB-IoT" checked><span>NB-IoT</span></label><label><input type="radio" name="link" value="LoRaWAN"><span>LoRaWAN</span></label><label><input type="radio" name="link" value="RS485 Modbus"><span>RS485 Modbus</span></label><label><input type="radio" name="link" value="Cat 6 Ethernet"><span>Cat 6 Ethernet</span></label><label><input type="radio" name="link" value="Not sure"><span>Not sure</span></label></fieldset>
+<fieldset class="chips"><legend>Remote shut-off</legend><label><input type="radio" name="valve" value="no" checked><span>Without valve</span></label><label><input type="radio" name="valve" value="yes"><span>With valve</span></label></fieldset>
+<div class="result"><p id="summary" aria-live="polite">Tell us your pipe size and site, and we will recommend a meter.</p>
+<div class="actions"><a class="btn main" id="mail" href="mailto:info@waterlinktechnologies.co.ke">Email this choice</a><a class="btn line" href="tel:+254723695929">Call sales</a></div></div>
+</section>
+
+<section>
+<h2>Three steps</h2>
 <ol>
-<li><strong>The meter measures</strong><span>An ultrasonic meter, with or without a valve, reads flow with no moving parts, then reports over NB-IoT, LoRaWAN, RS485 (Modbus) or Cat 6 Ethernet, to suit your site.</span></li>
-<li><strong>The platform checks</strong><span>WaterLink validates each reading, stores it, and raises alerts for leaks, low batteries, tampering and, where a valve is fitted, valve faults.</span></li>
-<li><strong>You decide</strong><span>See usage, resolve alerts, send bills and control valves where fitted. Each client sees only their own meters.</span></li>
+<li><strong>Measure</strong><span>The meter reads flow with no moving parts.</span></li>
+<li><strong>Check</strong><span>WaterLink stores each reading and raises alerts.</span></li>
+<li><strong>Act</strong><span>See usage, bill, and shut off supply where a valve is fitted.</span></li>
 </ol>
-</section>
-
-<section>
-<h2>Who it is for</h2>
-<p class="who">Water utilities that need to cut losses, gated estates that bill residents fairly, and borehole owners who sell water and want every litre accounted for. We are onboarding pilot customers now.</p>
 </section>
 </main>
 </div>
 
-<section class="contact">
+<section class="contact" id="pilot">
 <div class="wrap">
 <h2>Start with a pilot</h2>
 <p class="who">Tell us how many meters you manage and where. We will reply with a plan for a small pilot.</p>
@@ -281,7 +285,25 @@ footer{padding:2rem 0;color:var(--muted);font-size:.9rem}
 </section>
 
 <footer>
-<div class="wrap">© 2026 WaterLink Technologies Ltd, Nairobi, Kenya</div>
+<div class="wrap">© 2027 WaterLink Technologies Ltd, Nairobi, Kenya</div>
 </footer>
+<script>
+(function(){
+var val=function(n){return document.querySelector('input[name="'+n+'"]:checked').value};
+function draw(){
+  var who=val("who"),dn=val("dn"),link=val("link"),valve=val("valve")=="yes";
+  document.querySelectorAll(".pts").forEach(function(e){e.hidden=e.dataset.for!==who});
+  var small=["15","20","25"].indexOf(dn)>-1;
+  var note=!valve?"":(small&&link=="NB-IoT"?" A built-in valve is available.":" We will confirm valve options for this choice.");
+  if(link!="NB-IoT"&&link!="Not sure")note+=" "+link+" is set up per project.";
+  var text="DN"+dn+" meter, "+(link=="Not sure"?"connection to be advised":link)+", "+(valve?"with":"without")+" valve.";
+  document.getElementById("summary").textContent=text+note;
+  var msg=encodeURIComponent("Hello WaterLink, I am interested in a "+text);
+  document.getElementById("mail").href="mailto:info@waterlinktechnologies.co.ke?subject=Meter%20enquiry&body="+msg;
+}
+document.addEventListener("change",draw);
+draw();
+})();
+</script>
 </body>
 </html>
