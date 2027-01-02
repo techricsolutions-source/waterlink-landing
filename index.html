@@ -141,6 +141,12 @@ nav{display:flex;gap:1.2rem;font-weight:600}nav a{text-decoration:none}
 .result{background:var(--deep);border:3px solid var(--brass);border-radius:1rem;padding:1.2rem}
 .result p{margin:0 0 1rem;font-size:1.15rem}
 @media(min-width:48rem){.pts{grid-template-columns:repeat(3,1fr)}}
+.menu{position:relative}
+.menu summary{list-style:none;cursor:pointer;display:grid;gap:5px;padding:.7rem}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary span{display:block;width:26px;height:3px;border-radius:2px;background:var(--mist)}
+.menu nav{position:absolute;right:0;top:100%;z-index:9;display:grid;gap:0;min-width:12rem;background:var(--deep);border:1px solid #27507a;border-radius:.6rem;padding:.4rem 0}
+.menu nav a{padding:.7rem 1.1rem}
 .pts[hidden]{display:none}
 </style>
 </head>
@@ -148,7 +154,7 @@ nav{display:flex;gap:1.2rem;font-weight:600}nav a{text-decoration:none}
 <div class="wrap">
 <header>
 <a class="brand" href="/" aria-label="WaterLink Technologies Ltd home"><img src="/logo.png" width="720" height="291" alt="WaterLink Technologies: smart metering, leak detection, billing"></a>
-<nav><a href="#finder">Meters</a><a href="https://portal.waterlinktechnologies.co.ke">Sign in</a></nav>
+<details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary><nav><a href="#">Home</a><a href="#who">Services</a><a href="https://portal.waterlinktechnologies.co.ke">Customer</a><a href="https://portal.waterlinktechnologies.co.ke">Partner</a><a href="#pilot">Contact us</a></nav></details>
 </header>
 
 <main>
@@ -306,6 +312,9 @@ function draw(){
 document.addEventListener("change",draw);
 draw();
 })();
+</script>
+<script>
+document.querySelector(".menu nav").addEventListener("click",function(){document.querySelector(".menu").open=false});
 </script>
 </body>
 </html>
