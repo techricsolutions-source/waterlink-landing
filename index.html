@@ -141,13 +141,19 @@ nav{display:flex;gap:1.2rem;font-weight:600}nav a{text-decoration:none}
 .result{background:var(--deep);border:3px solid var(--brass);border-radius:1rem;padding:1.2rem}
 .result p{margin:0 0 1rem;font-size:1.15rem}
 @media(min-width:48rem){.pts{grid-template-columns:repeat(3,1fr)}}
+.menu{position:relative}
+.menu summary{list-style:none;cursor:pointer;display:grid;gap:5px;padding:.7rem}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary span{display:block;width:26px;height:3px;border-radius:2px;background:var(--mist)}
+.menu nav{position:absolute;right:0;top:100%;z-index:9;display:grid;gap:0;min-width:12rem;background:var(--deep);border:1px solid #27507a;border-radius:.6rem;padding:.4rem 0}
+.menu nav a{padding:.7rem 1.1rem}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
 <a class="brand" href="/" aria-label="WaterLink Technologies Ltd home"><img src="/logo.png" width="720" height="291" alt="WaterLink Technologies: smart metering, leak detection, billing"></a>
-<nav><a href="#finder">Meters</a><a href="https://portal.waterlinktechnologies.co.ke">Sign in</a></nav>
+<details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary><nav><a href="#">Home</a><a href="#who">Services</a><a href="https://portal.waterlinktechnologies.co.ke">Customer</a><a href="https://portal.waterlinktechnologies.co.ke">Partner</a><a href="#pilot">Contact us</a></nav></details>
 </header>
 
 <main>
@@ -251,7 +257,7 @@ nav{display:flex;gap:1.2rem;font-weight:600}nav a{text-decoration:none}
 <fieldset class="chips"><legend>Connection</legend><label><input type="radio" name="link" value="NB-IoT" checked><span>NB-IoT</span></label><label><input type="radio" name="link" value="LoRaWAN"><span>LoRaWAN</span></label><label><input type="radio" name="link" value="RS485 Modbus"><span>RS485 Modbus</span></label><label><input type="radio" name="link" value="Cat 6 Ethernet"><span>Cat 6 Ethernet</span></label><label><input type="radio" name="link" value="Not sure"><span>Not sure</span></label></fieldset>
 <fieldset class="chips"><legend>Remote shut-off</legend><label><input type="radio" name="valve" value="no" checked><span>Without valve</span></label><label><input type="radio" name="valve" value="yes"><span>With valve</span></label></fieldset>
 <div class="result"><p id="summary" aria-live="polite">Tell us your pipe size and site, and we will recommend a meter.</p>
-<div class="actions"><a class="btn main" id="mail" href="mailto:info@waterlinktechnologies.co.ke">Email this choice</a><a class="btn line" href="tel:+254723695929">Call sales</a></div></div>
+<div class="actions"><a class="btn main" id="wa" href="https://wa.me/254106073599" target="_blank" rel="noopener">Ask on WhatsApp</a><a class="btn line" id="mail" href="mailto:info@waterlinktechnologies.co.ke">Send by email</a></div></div>
 </section>
 
 <section>
@@ -299,11 +305,15 @@ function draw(){
   var text="DN"+dn+" meter, "+(link=="Not sure"?"connection to be advised":link)+", "+(valve?"with":"without")+" valve.";
   document.getElementById("summary").textContent=text+note;
   var msg=encodeURIComponent("Hello WaterLink, I am interested in a "+text);
+  document.getElementById("wa").href="https://wa.me/254106073599?text="+msg;
   document.getElementById("mail").href="mailto:info@waterlinktechnologies.co.ke?subject=Meter%20enquiry&body="+msg;
 }
 document.addEventListener("change",draw);
 draw();
 })();
+</script>
+<script>
+document.querySelector(".menu nav").addEventListener("click",function(){document.querySelector(".menu").open=false});
 </script>
 </body>
 </html>
