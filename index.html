@@ -250,7 +250,7 @@ nav{display:flex;gap:1.2rem;font-weight:600}nav a{text-decoration:none}
 </div>
 </div>
 
-<p class="trust" data-home>M-Pesa payments &middot; NB-IoT ultrasonic meters &middot; Made in Kenya</p>
+<p class="trust" data-home>M-Pesa payments &middot; Built with WRA and KRA eTIMS in mind &middot; NB-IoT ultrasonic meters &middot; Made in Kenya</p>
 <section id="problem" data-home>
 <h2>Water is expensive to lose</h2>
 <ul class="pts"><li><strong>Hidden leaks</strong><span>By the time the bill spikes, the water is gone.</span></li><li><strong>Manual billing</strong><span>Field visits and spreadsheets eat your week.</span></li><li><strong>Paperwork</strong><span>Water-use records are slow to pull together.</span></li></ul>
@@ -292,7 +292,7 @@ nav{display:flex;gap:1.2rem;font-weight:600}nav a{text-decoration:none}
 <fieldset class="chips"><legend>Connection</legend><label><input type="radio" name="link" value="NB-IoT" checked><span>NB-IoT</span></label><label><input type="radio" name="link" value="LoRaWAN"><span>LoRaWAN</span></label><label><input type="radio" name="link" value="RS485 Modbus"><span>RS485 Modbus</span></label><label><input type="radio" name="link" value="Cat 6 Ethernet"><span>Cat 6 Ethernet</span></label><label><input type="radio" name="link" value="Not sure"><span>Not sure</span></label></fieldset>
 <fieldset class="chips"><legend>Remote shut-off</legend><label><input type="radio" name="valve" value="no" checked><span>Without valve</span></label><label><input type="radio" name="valve" value="yes"><span>With valve</span></label></fieldset>
 <div class="result"><p id="summary" aria-live="polite">Tell us your pipe size and site, and we will recommend a meter.</p>
-<div class="actions"><a class="btn main" id="wa" href="https://wa.me/254106073599" target="_blank" rel="noopener">Ask on WhatsApp</a><a class="btn line" id="mail" href="mailto:info@waterlinktechnologies.co.ke">Send by email</a></div></div>
+<div class="actions"><a class="btn main" id="mail" href="mailto:info@waterlinktechnologies.co.ke">Email this choice</a><a class="btn line" href="tel:+254723695929">Call sales</a></div></div>
 </section>
 
 <section id="connectivity">
@@ -313,7 +313,7 @@ nav{display:flex;gap:1.2rem;font-weight:600}nav a{text-decoration:none}
 </section>
 <section id="faq">
 <h2>Questions</h2>
-<details class="q"><summary>Do I need Wi-Fi on site?</summary><p>No. NB-IoT meters use the mobile network.</p></details><details class="q"><summary>Must I take the valve version?</summary><p>No. Choose per site.</p></details><details class="q"><summary>Can you connect meters I already have?</summary><p>Often, if they support RS485 Modbus. We check the model first.</p></details><details class="q"><summary>How often do meters report?</summary><p>Every 12 hours as standard, to protect the battery.</p></details><details class="q"><summary>Do you handle WRA and KRA eTIMS?</summary><p>We keep the meter records. Direct WRA and eTIMS submission is not live yet.</p></details><details class="q"><summary>Where do you work?</summary><p>Across Kenya.</p></details>
+<details class="q"><summary>Do I need Wi-Fi on site?</summary><p>No. NB-IoT meters use the mobile network.</p></details><details class="q"><summary>Must I take the valve version?</summary><p>No. Choose per site.</p></details><details class="q"><summary>Can you connect meters I already have?</summary><p>Often, if they support RS485 Modbus. We check the model first.</p></details><details class="q"><summary>How often do meters report?</summary><p>Every 12 hours as standard, to protect the battery.</p></details><details class="q"><summary>Do you handle WRA and KRA eTIMS?</summary><p>Our platform is being built for both. Today we keep your meter records; ask us about the current status.</p></details><details class="q"><summary>Where do you work?</summary><p>Across Kenya.</p></details>
 </section>
 </main>
 </div>
@@ -352,7 +352,6 @@ function draw(){
   var text="DN"+dn+" meter, "+(link=="Not sure"?"connection to be advised":link)+", "+(valve?"with":"without")+" valve.";
   document.getElementById("summary").textContent=text+note;
   var msg=encodeURIComponent("Hello WaterLink, I am interested in a "+text);
-  document.getElementById("wa").href="https://wa.me/254106073599?text="+msg;
   document.getElementById("mail").href="mailto:info@waterlinktechnologies.co.ke?subject=Meter%20enquiry&body="+msg;
 }
 document.addEventListener("change",draw);
